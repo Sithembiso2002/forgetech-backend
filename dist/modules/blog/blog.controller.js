@@ -26,6 +26,9 @@ let BlogController = class BlogController {
     findOne(slug) {
         return this.blogService.findBySlug(slug);
     }
+    findAllAdmin() {
+        return this.blogService.findAllAdmin();
+    }
 };
 exports.BlogController = BlogController;
 __decorate([
@@ -41,6 +44,12 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], BlogController.prototype, "findOne", null);
+__decorate([
+    (0, common_1.Get)('admin'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], BlogController.prototype, "findAllAdmin", null);
 exports.BlogController = BlogController = __decorate([
     (0, common_1.Controller)('api/blog'),
     __metadata("design:paramtypes", [blog_service_1.BlogService])

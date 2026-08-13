@@ -16,4 +16,16 @@ export declare class ContactService {
         attachmentBase64: string | null;
     }>;
     private sendEmail;
+    findAll(): Promise<{
+        service: string | null;
+        id: string;
+        createdAt: Date;
+        name: string;
+        email: string;
+        phone: string | null;
+        enquiryType: string;
+        message: string;
+        budget: string | null;
+        attachmentBase64: string | null;
+    }[]>;
 }

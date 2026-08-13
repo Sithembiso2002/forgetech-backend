@@ -29,6 +29,7 @@ const homepage_services_module_1 = require("./homepage-services/homepage-service
 const teammessage_module_1 = require("./teammessage/teammessage.module");
 const news_module_1 = require("./modules/news/news.module");
 const homepage_news_module_1 = require("./modules/homepage-news/homepage-news.module");
+const admin_controller_1 = require("./modules/admin/admin.controller");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -56,6 +57,9 @@ exports.AppModule = AppModule = __decorate([
             homepage_services_module_1.HomepageServicesModule,
             teammessage_module_1.TeammessageModule,
             homepage_news_module_1.HomepageNewsModule,
+        ],
+        controllers: [
+            admin_controller_1.AdminController,
         ],
     })
 ], AppModule);

@@ -13,7 +13,8 @@ exports.RolesGuard = exports.Roles = exports.ROLES_KEY = void 0;
 const common_1 = require("@nestjs/common");
 const core_1 = require("@nestjs/core");
 exports.ROLES_KEY = 'roles';
-const Roles = (...roles) => SetMetadata(exports.ROLES_KEY, roles);
+const common_2 = require("@nestjs/common");
+const Roles = (...roles) => (0, common_2.SetMetadata)(exports.ROLES_KEY, roles);
 exports.Roles = Roles;
 let RolesGuard = class RolesGuard {
     reflector;
@@ -25,9 +26,13 @@ let RolesGuard = class RolesGuard {
             context.getHandler(),
             context.getClass(),
         ]);
-        if (!requiredRoles)
+        if (!requiredRoles || requiredRoles.length === 0) {
             return true;
+        }
         const { user } = context.switchToHttp().getRequest();
+        if (!user || !user.role) {
+            return false;
+        }
         return requiredRoles.includes(user.role);
     }
 };
@@ -36,7 +41,4 @@ exports.RolesGuard = RolesGuard = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [core_1.Reflector])
 ], RolesGuard);
-function SetMetadata(ROLES_KEY, roles) {
-    throw new Error('Function not implemented.');
-}
 //# sourceMappingURL=roles.guard.js.map

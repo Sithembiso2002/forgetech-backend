@@ -11,13 +11,14 @@ const common_1 = require("@nestjs/common");
 const newsletter_controller_1 = require("./newsletter.controller");
 const newsletter_service_1 = require("./newsletter.service");
 const prisma_module_1 = require("../prisma/prisma.module");
+const admin_newsletter_controller_1 = require("./admin-newsletter.controller");
 let NewsletterModule = class NewsletterModule {
 };
 exports.NewsletterModule = NewsletterModule;
 exports.NewsletterModule = NewsletterModule = __decorate([
     (0, common_1.Module)({
         imports: [prisma_module_1.PrismaModule],
-        controllers: [newsletter_controller_1.NewsletterController],
+        controllers: [newsletter_controller_1.NewsletterController, admin_newsletter_controller_1.AdminNewsletterController],
         providers: [newsletter_service_1.NewsletterService],
     })
 ], NewsletterModule);

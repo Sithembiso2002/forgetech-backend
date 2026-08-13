@@ -1,4 +1,6 @@
 import { PrismaService } from '../prisma/prisma.service';
+import { CreateServiceDto } from './dto/create-service.dto';
+import { UpdateServiceDto } from './dto/update-service.dto';
 export declare class ServicesService {
     private prisma;
     constructor(prisma: PrismaService);
@@ -58,4 +60,58 @@ export declare class ServicesService {
         testimonial: import("@prisma/client/runtime/library").JsonValue;
         order: number;
     } | null>;
+    create(dto: CreateServiceDto): Promise<{
+        testimonial: import("@prisma/client/runtime/library").JsonValue | null;
+        id: string;
+        createdAt: Date;
+        title: string;
+        slug: string;
+        icon: string;
+        shortDescription: string;
+        description: string;
+        benefits: string[];
+        technologies: string[];
+        industries: string[];
+        process: string[];
+        order: number;
+        heroImage: string | null;
+        secondaryImage: string | null;
+        updatedAt: Date;
+    }>;
+    update(id: string, dto: UpdateServiceDto): Promise<{
+        testimonial: import("@prisma/client/runtime/library").JsonValue | null;
+        id: string;
+        createdAt: Date;
+        title: string;
+        slug: string;
+        icon: string;
+        shortDescription: string;
+        description: string;
+        benefits: string[];
+        technologies: string[];
+        industries: string[];
+        process: string[];
+        order: number;
+        heroImage: string | null;
+        secondaryImage: string | null;
+        updatedAt: Date;
+    }>;
+    remove(id: string): Promise<{
+        testimonial: import("@prisma/client/runtime/library").JsonValue | null;
+        id: string;
+        createdAt: Date;
+        title: string;
+        slug: string;
+        icon: string;
+        shortDescription: string;
+        description: string;
+        benefits: string[];
+        technologies: string[];
+        industries: string[];
+        process: string[];
+        order: number;
+        heroImage: string | null;
+        secondaryImage: string | null;
+        updatedAt: Date;
+    }>;
 }

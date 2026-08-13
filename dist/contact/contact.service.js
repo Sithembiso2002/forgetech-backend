@@ -82,6 +82,11 @@ let ContactService = class ContactService {
       `,
         });
     }
+    async findAll() {
+        return this.prisma.contactSubmission.findMany({
+            orderBy: { createdAt: 'desc' },
+        });
+    }
 };
 exports.ContactService = ContactService;
 exports.ContactService = ContactService = __decorate([

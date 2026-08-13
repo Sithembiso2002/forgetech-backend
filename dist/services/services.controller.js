@@ -15,6 +15,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ServicesController = void 0;
 const common_1 = require("@nestjs/common");
 const services_service_1 = require("./services.service");
+const create_service_dto_1 = require("./dto/create-service.dto");
+const update_service_dto_1 = require("./dto/update-service.dto");
 let ServicesController = class ServicesController {
     servicesService;
     constructor(servicesService) {
@@ -25,6 +27,15 @@ let ServicesController = class ServicesController {
     }
     findOne(slug) {
         return this.servicesService.findBySlug(slug);
+    }
+    create(dto) {
+        return this.servicesService.create(dto);
+    }
+    update(id, dto) {
+        return this.servicesService.update(id, dto);
+    }
+    remove(id) {
+        return this.servicesService.remove(id);
     }
 };
 exports.ServicesController = ServicesController;
@@ -41,6 +52,28 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], ServicesController.prototype, "findOne", null);
+__decorate([
+    (0, common_1.Post)(),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [create_service_dto_1.CreateServiceDto]),
+    __metadata("design:returntype", void 0)
+], ServicesController.prototype, "create", null);
+__decorate([
+    (0, common_1.Put)(':id'),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, update_service_dto_1.UpdateServiceDto]),
+    __metadata("design:returntype", void 0)
+], ServicesController.prototype, "update", null);
+__decorate([
+    (0, common_1.Delete)(':id'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], ServicesController.prototype, "remove", null);
 exports.ServicesController = ServicesController = __decorate([
     (0, common_1.Controller)('api/services'),
     __metadata("design:paramtypes", [services_service_1.ServicesService])

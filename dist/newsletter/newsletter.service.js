@@ -88,6 +88,11 @@ let NewsletterService = class NewsletterService {
         };
         await transporter.sendMail(mailOptions);
     }
+    async findAll() {
+        return this.prisma.newsletterSubscription.findMany({
+            orderBy: { subscribedAt: 'desc' },
+        });
+    }
 };
 exports.NewsletterService = NewsletterService;
 exports.NewsletterService = NewsletterService = __decorate([

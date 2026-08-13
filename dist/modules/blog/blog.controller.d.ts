@@ -23,4 +23,14 @@ export declare class BlogController {
         readingTime: string;
         published: boolean;
     } | null>;
+    findAllAdmin(): Promise<{
+        id: string;
+        createdAt: Date;
+        title: string;
+        slug: string;
+        excerpt: string;
+        coverImage: string | null;
+        published: boolean;
+        readingTime: string | null;
+    }[]>;
 }

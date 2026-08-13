@@ -10,13 +10,19 @@ exports.SubServicesModule = void 0;
 const common_1 = require("@nestjs/common");
 const sub_services_controller_1 = require("./sub-services.controller");
 const sub_services_service_1 = require("./sub-services.service");
+const admin_sub_services_controller_1 = require("./admin-sub-services.controller");
+const prisma_module_1 = require("../../prisma/prisma.module");
 let SubServicesModule = class SubServicesModule {
 };
 exports.SubServicesModule = SubServicesModule;
 exports.SubServicesModule = SubServicesModule = __decorate([
     (0, common_1.Module)({
-        controllers: [sub_services_controller_1.SubServicesController],
-        providers: [sub_services_service_1.SubServicesService]
+        imports: [prisma_module_1.PrismaModule],
+        controllers: [
+            sub_services_controller_1.SubServicesController,
+            admin_sub_services_controller_1.AdminSubServicesController,
+        ],
+        providers: [sub_services_service_1.SubServicesService],
     })
 ], SubServicesModule);
 //# sourceMappingURL=sub-services.module.js.map

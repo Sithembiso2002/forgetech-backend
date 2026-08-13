@@ -12,4 +12,9 @@ export declare class NewsletterService {
         };
     }>;
     private sendNotification;
+    findAll(): Promise<{
+        id: string;
+        email: string;
+        subscribedAt: Date;
+    }[]>;
 }

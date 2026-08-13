@@ -5,28 +5,55 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
+var __metadata = (this && this.__metadata) || function (k, v) {
+    if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SubServicesService = void 0;
 const common_1 = require("@nestjs/common");
+const prisma_service_1 = require("../../prisma/prisma.service");
 let SubServicesService = class SubServicesService {
-    findAll() {
-        throw new Error('Method not implemented.');
+    prisma;
+    constructor(prisma) {
+        this.prisma = prisma;
     }
-    findOne(id) {
-        throw new Error('Method not implemented.');
+    async findAll() {
+        return this.prisma.subService.findMany({
+            orderBy: { order: 'asc' },
+        });
     }
-    create(dto) {
-        throw new Error('Method not implemented.');
+    async findOne(id) {
+        return this.prisma.subService.findUnique({
+            where: { id },
+        });
     }
-    update(id, dto) {
-        throw new Error('Method not implemented.');
+    async create(dto) {
+        return this.prisma.subService.create({
+            data: {
+                ...dto,
+                createdAt: new Date(),
+                updatedAt: new Date(),
+            },
+        });
     }
-    remove(id) {
-        throw new Error('Method not implemented.');
+    async update(id, dto) {
+        return this.prisma.subService.update({
+            where: { id },
+            data: {
+                ...dto,
+                updatedAt: new Date(),
+            },
+        });
+    }
+    async remove(id) {
+        return this.prisma.subService.delete({
+            where: { id },
+        });
     }
 };
 exports.SubServicesService = SubServicesService;
 exports.SubServicesService = SubServicesService = __decorate([
-    (0, common_1.Injectable)()
+    (0, common_1.Injectable)(),
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
 ], SubServicesService);
 //# sourceMappingURL=sub-services.service.js.map

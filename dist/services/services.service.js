@@ -110,6 +110,50 @@ let ServicesService = class ServicesService {
             order: service.order,
         };
     }
+    async create(dto) {
+        return this.prisma.service.create({
+            data: {
+                title: dto.title,
+                slug: dto.slug,
+                icon: dto.icon,
+                shortDescription: dto.shortDescription,
+                description: dto.description,
+                benefits: dto.benefits ?? [],
+                technologies: dto.technologies ?? [],
+                industries: dto.industries ?? [],
+                process: dto.process ?? [],
+                order: dto.order ?? 0,
+                heroImage: dto.heroImage ?? null,
+                secondaryImage: dto.secondaryImage ?? null,
+                testimonial: dto.testimonial ?? undefined,
+            },
+        });
+    }
+    async update(id, dto) {
+        await this.prisma.service.findUniqueOrThrow({ where: { id } });
+        return this.prisma.service.update({
+            where: { id },
+            data: {
+                ...(dto.title !== undefined && { title: dto.title }),
+                ...(dto.slug !== undefined && { slug: dto.slug }),
+                ...(dto.icon !== undefined && { icon: dto.icon }),
+                ...(dto.shortDescription !== undefined && { shortDescription: dto.shortDescription }),
+                ...(dto.description !== undefined && { description: dto.description }),
+                ...(dto.benefits !== undefined && { benefits: dto.benefits }),
+                ...(dto.technologies !== undefined && { technologies: dto.technologies }),
+                ...(dto.industries !== undefined && { industries: dto.industries }),
+                ...(dto.process !== undefined && { process: dto.process }),
+                ...(dto.order !== undefined && { order: dto.order }),
+                ...(dto.heroImage !== undefined && { heroImage: dto.heroImage }),
+                ...(dto.secondaryImage !== undefined && { secondaryImage: dto.secondaryImage }),
+                ...(dto.testimonial !== undefined && { testimonial: dto.testimonial }),
+            },
+        });
+    }
+    async remove(id) {
+        await this.prisma.service.findUniqueOrThrow({ where: { id } });
+        return this.prisma.service.delete({ where: { id } });
+    }
 };
 exports.ServicesService = ServicesService;
 exports.ServicesService = ServicesService = __decorate([
